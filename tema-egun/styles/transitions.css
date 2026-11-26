@@ -1,0 +1,37 @@
+/* ---------- transições próprias ---------- */
+/* egun-cut: corte em cortina com leve deslocamento (para frente) */
+.egun-cut-enter-active, .egun-cut-leave-active,
+.egun-cut-back-enter-active, .egun-cut-back-leave-active {
+  transition: clip-path .7s cubic-bezier(.75,0,.15,1), transform .7s cubic-bezier(.75,0,.15,1), opacity .7s ease;
+}
+.egun-cut-enter-from { clip-path: inset(0 0 0 100%); transform: translateX(40px); }
+.egun-cut-enter-to { clip-path: inset(0 0 0 0); }
+.egun-cut-leave-to { opacity: .0; transform: translateX(-60px); }
+
+.egun-cut-back-enter-from { clip-path: inset(0 100% 0 0); transform: translateX(-40px); }
+.egun-cut-back-enter-to { clip-path: inset(0 0 0 0); }
+.egun-cut-back-leave-to { opacity: 0; transform: translateX(60px); }
+
+/* egun-drop: entrada vertical para divisores de capítulo */
+.egun-drop-enter-active, .egun-drop-leave-active {
+  transition: clip-path .8s cubic-bezier(.75,0,.15,1), opacity .8s ease;
+}
+.egun-drop-enter-from { clip-path: inset(0 0 100% 0); }
+.egun-drop-enter-to { clip-path: inset(0 0 0 0); }
+.egun-drop-leave-to { opacity: 0; }
+
+/* v-click: aparecer com subida em vez do fade padrão */
+.slidev-vclick-target { transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.1,1); }
+.slidev-vclick-hidden { opacity: 0 !important; transform: translateY(14px); pointer-events: none; }
+
+/* exportação PDF/PNG: estado final, sem movimento */
+html.egun-print *, html.print * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egun-cut-enter-active, .egun-cut-leave-active, .egun-cut-back-enter-active, .egun-cut-back-leave-active,
+  .egun-drop-enter-active, .egun-drop-leave-active { transition: opacity .2s; }
+}

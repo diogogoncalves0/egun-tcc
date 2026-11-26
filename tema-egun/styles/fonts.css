@@ -1,0 +1,15 @@
+/*
+  Bespoke Sans — tipografia indicada no material original da EGUN (Canva).
+  Distribuída gratuitamente pela Fontshare (Indian Type Foundry).
+  Mono de apoio: JetBrains Mono (Google Fonts, SIL OFL).
+  Para apresentar offline, rode `npm run fonts` (ver README) ou mantenha o
+  fallback abaixo, que preserva a hierarquia com fontes do sistema.
+*/
+@import url('https://api.fontshare.com/v2/css?f[]=bespoke-sans@400,500,700,800,400i,700i,800i&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --f-sans: 'Bespoke Sans', 'Helvetica Neue', 'Arial Nova', Arial, sans-serif;
+  --f-display: 'Bespoke Sans', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}

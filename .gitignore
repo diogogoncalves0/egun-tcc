@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.slidev/
+*.local
+apresentacao-completa/public/assets/
+apresentacao-banca/public/assets/
+components.d.ts
+.DS_Store

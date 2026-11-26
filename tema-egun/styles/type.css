@@ -1,0 +1,56 @@
+/* ---------- tipografia expressiva ---------- */
+.t-display {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: .86;
+  letter-spacing: -.035em;
+}
+.t-upright { font-style: normal; }
+.t-mega { font-size: 260px; }
+.t-xxl { font-size: 168px; }
+.t-xl  { font-size: 112px; }
+.t-l   { font-size: 76px; }
+.t-m   { font-size: 52px; line-height: .98; }
+.t-s   { font-size: 34px; line-height: 1; }
+.t-l   { line-height: .92; }
+.t-xs  { font-size: 24px; line-height: 1.05; }
+
+.t-outline { color: transparent !important; -webkit-text-stroke: 2px currentColor; }
+.t-outline-w { color: transparent !important; -webkit-text-stroke: 2px var(--w); }
+.t-outline-k { color: transparent !important; -webkit-text-stroke: 2px var(--k); }
+.t-outline-r { color: transparent !important; -webkit-text-stroke: 2px var(--r); }
+
+.t-mono {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.t-mono-s { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; }
+
+.t-lead { font-size: 26px; line-height: 1.28; font-weight: 500; letter-spacing: -.01em; }
+.t-body { font-size: 17px; line-height: 1.5; }
+.t-small { font-size: 14px; line-height: 1.45; }
+.t-tiny { font-size: 12px; line-height: 1.4; }
+.t-head { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: -.005em; line-height: 1.05; }
+
+.t-vert { writing-mode: vertical-rl; transform: rotate(180deg); }
+.t-tight { letter-spacing: -.06em; }
+.t-balance { text-wrap: balance; }
+.t-num { font-feature-settings: 'tnum' 1; }
+
+/* marca-texto vermelho */
+.hl { background: var(--r); color: var(--k); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hl-k { background: var(--k); color: var(--w); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.strike { text-decoration: line-through; text-decoration-color: var(--r); text-decoration-thickness: 4px; }
+.ul-r { text-decoration: underline; text-decoration-color: var(--r); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* listas numeradas editoriais */
+.nlist li { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 12px 0; border-top: 1px solid rgba(127,127,127,.35); }
+.nlist li > b:first-child { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; color: var(--r); padding-top: 4px; }
+.dlist li { padding: 8px 0 8px 22px; position: relative; }
+.dlist li::before { content: ''; position: absolute; left: 0; top: 18px; width: 10px; height: 2px; background: var(--r); }

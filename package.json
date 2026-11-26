@@ -1,0 +1,23 @@
+{
+  "name": "egun-tcc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EGUN — TCC de Publicidade e Propaganda (Uniritter). Apresentação completa e apresentação para a banca em Slidev.",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "dev": "npm run dev:completa",
+    "dev:completa": "npm run sync && slidev apresentacao-completa/slides.md --port 3030 --open false",
+    "dev:banca": "npm run sync && slidev apresentacao-banca/slides.md --port 3031 --open false",
+    "build:completa": "npm run sync && slidev build apresentacao-completa/slides.md --base /completa/ --out ../dist/completa",
+    "build:banca": "npm run sync && slidev build apresentacao-banca/slides.md --base /banca/ --out ../dist/banca",
+    "build": "npm run build:completa && npm run build:banca && node scripts/build-index.mjs",
+    "preview": "npx --yes serve dist -l 4173",
+    "export:completa": "npm run sync && slidev export apresentacao-completa/slides.md --per-slide --output ../dist/egun-tcc-completo.pdf --timeout 120000",
+    "export:banca": "npm run sync && slidev export apresentacao-banca/slides.md --per-slide --output ../dist/egun-banca.pdf --timeout 120000"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.1.0",
+    "playwright-chromium": "^1.65.1"
+  }
+}

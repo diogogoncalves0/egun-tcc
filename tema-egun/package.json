@@ -1,0 +1,17 @@
+{
+  "name": "slidev-theme-egun",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tema Slidev da EGUN — editorial, brutalista, monocromático com vermelho de destaque.",
+  "keywords": ["slidev-theme", "slidev"],
+  "engines": { "slidev": ">=0.48.0" },
+  "slidev": {
+    "defaults": {
+      "transition": "egun-cut",
+      "canvasWidth": 1280,
+      "aspectRatio": "16/9",
+      "colorSchema": "dark",
+      "fonts": { "provider": "none" }
+    }
+  }
+}

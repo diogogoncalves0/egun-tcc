@@ -1,0 +1,105 @@
+:root {
+  --k: #0a0a0a;          /* preto EGUN */
+  --k2: #141414;
+  --w: #f2f0eb;          /* branco papel */
+  --paper: #e6e2d9;      /* papel cru (herdado dos blocos do Canva) */
+  --g: #8b8880;          /* cinza texto secundário */
+  --g2: #3a3936;
+  --r: #e1060f;          /* vermelho de destaque — código oficial a confirmar */
+  --pad: 64px;
+}
+
+/* ---------- base do slide ---------- */
+.slidev-layout {
+  font-family: var(--f-sans);
+  color: var(--w);
+  background: var(--k);
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.slidev-layout.light, .light .slidev-layout { background: var(--w); color: var(--k); }
+.slidev-layout.paper { background: var(--paper); color: var(--k); }
+.slidev-layout.red { background: var(--r); color: var(--k); }
+
+.slidev-layout h1, .slidev-layout h2, .slidev-layout h3,
+.slidev-layout p, .slidev-layout ul, .slidev-layout ol { margin: 0; }
+.slidev-layout ul, .slidev-layout ol { padding: 0; list-style: none; }
+.slidev-layout a { color: inherit; border-bottom: 1px solid var(--r); text-decoration: none; }
+.slidev-layout strong { font-weight: 700; }
+.slidev-layout em { font-style: italic; }
+
+/* área útil com margem editorial */
+.frame { position: absolute; inset: var(--pad); }
+.pad { padding: var(--pad); }
+.full { position: absolute; inset: 0; }
+
+/* ---------- utilitários de composição ---------- */
+.rule { height: 2px; background: currentColor; }
+.rule-r { height: 3px; background: var(--r); }
+.rule-dash { height: 0; border-top: 2px dashed var(--r); }
+.vline { width: 1px; background: currentColor; opacity: .25; }
+.hair { border-top: 1px solid currentColor; opacity: 1; }
+.hair-soft { border-top: 1px solid rgba(127,127,127,.35); }
+.col-gap { column-gap: 40px; }
+.red-t { color: var(--r); }
+.gray-t { color: var(--g); }
+.bg-r { background: var(--r); color: var(--k); }
+.bg-k { background: var(--k); color: var(--w); }
+.bg-w { background: var(--w); color: var(--k); }
+.bg-paper { background: var(--paper); color: var(--k); }
+
+/* papel rasgado — borda irregular (herança da linguagem do Canva) */
+.torn-b { clip-path: polygon(0 0,100% 0,100% 94%,96% 96.5%,91% 94.5%,86% 97%,80% 95%,74% 98%,68% 95.5%,61% 97.5%,55% 95%,48% 98%,42% 95.5%,35% 97.5%,29% 95%,22% 98%,16% 95.5%,9% 97.5%,4% 95%,0 97%); }
+.torn-l { clip-path: polygon(4% 0,100% 0,100% 100%,3% 100%,5% 95%,2% 90%,5.5% 84%,2.5% 78%,6% 72%,3% 66%,5% 60%,1.5% 54%,5% 48%,2% 42%,6% 36%,3% 30%,5% 24%,2% 18%,5.5% 12%,2.5% 6%); }
+.torn-r { clip-path: polygon(0 0,96% 0,98% 6%,95% 12%,98.5% 18%,95.5% 24%,98% 30%,94.5% 36%,97.5% 42%,95% 48%,98.5% 54%,95% 60%,97% 66%,94% 72%,97.5% 78%,95% 84%,98% 90%,95.5% 95%,97% 100%,0 100%); }
+
+/* imagens */
+.img-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mono-img { filter: grayscale(1) contrast(1.12) brightness(.95); }
+
+/* fita adesiva / etiqueta */
+.tape { position: absolute; width: 120px; height: 28px; background: rgba(230,226,217,.82); transform: rotate(-4deg); mix-blend-mode: normal; }
+
+/* caixa com hachura (espaço reservado) */
+.hatch {
+  background-image: repeating-linear-gradient(-45deg, rgba(127,127,127,.18) 0 1px, transparent 1px 10px);
+}
+
+/* cartão editorial */
+.card { border-top: 2px solid currentColor; padding-top: 14px; }
+.card-r { border-top: 3px solid var(--r); padding-top: 14px; }
+
+/* grão animado sutil */
+@keyframes egun-grain {
+  0%,100% { transform: translate(0,0) }
+  20% { transform: translate(-3%,2%) }
+  40% { transform: translate(2%,-3%) }
+  60% { transform: translate(-2%,-1%) }
+  80% { transform: translate(3%,3%) }
+}
+
+/* entrada de elementos marcados com .rise ao ativar o slide */
+@keyframes egun-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes egun-mask { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes egun-scale { from { transform: scale(1.12); } to { transform: scale(1); } }
+.rise { animation: egun-rise .9s cubic-bezier(.2,.7,.1,1) both; }
+.rise-1 { animation-delay: .08s } .rise-2 { animation-delay: .18s } .rise-3 { animation-delay: .28s }
+.rise-4 { animation-delay: .38s } .rise-5 { animation-delay: .48s } .rise-6 { animation-delay: .58s }
+.wipe { animation: egun-mask 1.1s cubic-bezier(.7,0,.2,1) both; }
+.zoom-out { animation: egun-scale 6s cubic-bezier(.2,.7,.1,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .wipe, .zoom-out { animation: none !important; }
+}
+
+/* tabela editorial */
+.etable { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.35; }
+.etable th { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; text-align: left; font-weight: 600; padding: 0 12px 10px 0; border-bottom: 2px solid currentColor; }
+.etable td { padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(127,127,127,.35); vertical-align: top; }
+.etable tr.me td { color: var(--r); border-bottom: 2px solid var(--r); }
+
+/* Slidev: esconder borda de foco do canvas */
+#slide-content:focus { outline: none; }
